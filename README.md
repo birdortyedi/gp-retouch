@@ -154,7 +154,7 @@ save_image(model.apply_edit(load_image("photo.jpg", "cuda"), edit), "result.png"
 
 ### Blend two edits
 
-![Edit strength from 0 to 1.25 and the blend of two edits of the same reference photo](assets/control.png)
+![Edit strength from 0.25 to 1.25 and the blend of two edits of the same reference photo](assets/control.png)
 
 Two edits of the **same** reference photo share the same anchors, so their weights can be blended directly:
 
