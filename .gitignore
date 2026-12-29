@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+runs/
+results/
+eval_*.json
+.venv/
+weights/
+*.pth

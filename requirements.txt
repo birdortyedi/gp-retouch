@@ -1,0 +1,6 @@
+torch>=2.1
+numpy
+pillow
+kornia>=0.7
+lpips
+scikit-image
