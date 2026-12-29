@@ -28,7 +28,7 @@ def backprop_image(model, x, c, fn):
 
 
 def task_backward(model, xr, yr, xt, yt, seed, scale=1.0):
-    """Exact meta-gradient of the target loss through the solve; memory does not depend on the image size."""
+    """Meta-gradient of the target loss through the solve. The anchor indices and the scale s_bar are treated as constants."""
     S, m = model.moments(xr, yr, seed); z, hhr, r, idx, c = m["z"], m["hh"], m["r"], m["idx"], m["inputs"]; N = len(z)
     Sl = {k: S[k].clone().requires_grad_(True) for k in STAT}; u = m["u"].clone().requires_grad_(True); ell = lambda: model.log_c.exp() * m["spacing"]
     w, a = model.solve(Sl, m["scale"], rbf(u, u, ell())); wl, al = (t.detach().requires_grad_(True) for t in (w, a))

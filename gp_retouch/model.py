@@ -21,7 +21,7 @@ N_PSI = 4 * (HIDDEN + 1)                # 516
 N_ANCHORS, N_EMBED = 256, 4
 AXIS_SCALE = (1.0, 0.35, 0.35)          # D: brings the Oklab axes to similar ranges
 KERNEL_RIDGE, JITTER = 1e-3, 1e-10
-CHUNK = 32768                           # pixels per chunk; memory does not depend on the image size
+CHUNK = 32768                           # pixels per chunk; limits the memory of the feature products
 
 
 class SEBlock(nn.Module):
