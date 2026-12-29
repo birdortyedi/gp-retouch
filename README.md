@@ -273,7 +273,7 @@ This repository contains the full model. The code of the compared methods and of
 
 - **Colors missing from the reference pair** are extrapolated by the global part, which can be wrong. A reference photo with colors similar to your photos gives better results.
 - **Edits far from the training presets,** such as Instagram filters, are fitted more accurately by 100 or more steps of test-time optimization, at a much higher cost.
-- **Large photos:** 4 MP or more does not fit in 11 GB of GPU memory. Use `--max_side`.
+- **Large photos:** the memory grows with the image size. Use `--max_side` if the GPU memory is not enough.
 
 ---
 
