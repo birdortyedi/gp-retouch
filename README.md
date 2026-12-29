@@ -18,8 +18,6 @@ GP-Retouch learns a retouching edit from **one before/after photo pair** and app
 
 *Selected tasks from the RTD test set. The number on each result is its CIEDE2000 error (lower is better).*
 
-**Contents:** [Method](#method) · [Repository structure](#repository-structure) · [Setup](#setup) · [Transfer an edit](#1-transfer-an-edit) · [Python API](#2-python-api) · [Training](#3-training) · [Evaluation](#4-evaluation) · [Results](#results) · [Limitations](#limitations) · [Citation](#citation)
-
 ---
 
 ## Method
@@ -34,8 +32,8 @@ y_p = x_p + f_p^T W          W_hat = (G + P)^-1 (B + P W_0)
 
 | Part | Weights | Role |
 |:---|:---:|:---|
-| **Global** | 516 × 3 | A 3 × 4 affine color transform for each pixel, linear in the network features. It handles edits that vary over the image, such as vignettes. |
-| **Local** | up to 256 × 3 | A Gaussian-process correction anchored at colors of the reference photo. It handles edits of single colors. |
+| **Global** | 516&nbsp;×&nbsp;3 | A 3 × 4 affine color transform for each pixel, linear in the network features. It handles edits that vary over the image, such as vignettes. |
+| **Local** | up&nbsp;to&nbsp;256&nbsp;×&nbsp;3 | A Gaussian-process correction anchored at colors of the reference photo. It handles edits of single colors. |
 
 `G` and `B` are averages over the pixels of the reference pair. The prior mean `W_0`, the prior precision `P`, the kernel and the feature network (0.49M parameters in total) are meta-learned by backpropagating through the solve.
 
